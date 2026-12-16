@@ -17,3 +17,6 @@ tool-results/
 
 __pycache__/
 *.pyc
+
+# Cópias datadas e rastro local
+versões/
