@@ -104,17 +104,22 @@ habilitá-los (são curtos, não fazem rede, não executam comandos e não escre
 
 ### Autoteste do gate
 
-Com a skill instalada, rode no raiz do projeto (o transcript é um arquivo qualquer que
-não contém a invocação da skill):
+Com a skill instalada, rode na raiz do projeto. O transcript de teste é um arquivo
+qualquer que não contém a invocação da skill. Use caminho **relativo**: no Windows, um
+caminho como `/tmp/...` não é enxergado pelo Python e o gate libera tudo em silêncio.
 
 ```
-echo '{}' > /tmp/transcript.jsonl
-echo '{"tool_name":"Write","transcript_path":"/tmp/transcript.jsonl","tool_input":{"file_path":"x.md","content":"conforme o art. 5"}}' \
+echo '{}' > transcript-teste.jsonl
+echo '{"tool_name":"Write","transcript_path":"transcript-teste.jsonl","tool_input":{"file_path":"x.md","content":"conforme o art. 5"}}' \
   | CLAUDE_PROJECT_DIR=. python3 .claude/hooks/gate_fidelidade.py
+rm transcript-teste.jsonl
 ```
 
 Se o gate estiver ativo, ele imprime um JSON com `"permissionDecision": "deny"`. Se não
 imprimir nada, ele não está encontrando a skill ou o transcript e está liberando tudo.
+(Esse teste só prova que o script funciona na sua máquina. Para saber se o Claude Code
+de fato o executa, peça a ele para gravar um `.md` com uma citação de lei numa sessão
+nova: sem a skill invocada, a gravação deve ser negada.)
 
 ### Ajustes
 
